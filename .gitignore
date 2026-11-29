@@ -4,3 +4,4 @@ __pycache__/
 .autolab/hills/*/private/
 .autolab/hills/*/.venv/
 *.hill.tar
+eval.log
