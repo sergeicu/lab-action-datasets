@@ -1,0 +1,88 @@
+{
+  "hill": "lab-to-action",
+  "tree_hash": "8cb6f77bfe4cc85672e0def62d0d7c44d5a109eb",
+  "commit": "77f1285f98abfc1fcb2f0ace40e3ce8a4fb6f5eb",
+  "submission_hash": "sha256:30a79619e780f29e0458a28221fb767359815a143b3a5a9e5e59b6e6ab25e54a",
+  "submission_git": "hills/lab-to-action@6236760",
+  "passed": true,
+  "config": [
+    {
+      "name": "mode",
+      "value": "validation",
+      "primary": true
+    },
+    {
+      "name": "time_limit_s",
+      "value": 600,
+      "primary": false
+    },
+    {
+      "name": "cpu",
+      "value": "apple-m5",
+      "primary": false
+    },
+    {
+      "name": "seed",
+      "value": 0,
+      "primary": false
+    },
+    {
+      "name": "python",
+      "value": "3.12.16",
+      "primary": false
+    }
+  ],
+  "metrics": [
+    {
+      "name": "macro_auroc",
+      "value": 0.7929825324356109,
+      "direction": "max"
+    },
+    {
+      "name": "mean_logloss",
+      "value": 0.4437746050662236,
+      "direction": "min"
+    }
+  ],
+  "details": {
+    "n_held_out": 1231,
+    "per_label_auroc": {
+      "told_control_weight": 0.7413,
+      "told_increase_exercise": 0.732,
+      "told_reduce_salt": 0.7213,
+      "told_reduce_fat_calories": 0.7423,
+      "told_take_chol_meds": 0.8239,
+      "told_prediabetes": 0.7189,
+      "rx_statin": 0.9085,
+      "rx_metformin": 0.9556
+    },
+    "per_label_logloss": {
+      "told_control_weight": 0.5243,
+      "told_increase_exercise": 0.5998,
+      "told_reduce_salt": 0.5669,
+      "told_reduce_fat_calories": 0.5534,
+      "told_take_chol_meds": 0.4964,
+      "told_prediabetes": 0.3414,
+      "rx_statin": 0.3016,
+      "rx_metformin": 0.1665
+    },
+    "predict_seconds": 149.6,
+    "submission_bytes": 6730,
+    "suspicious_files": []
+  },
+  "params": {
+    "time_limit_s": 600,
+    "seed": 0
+  },
+  "final": false,
+  "official": true,
+  "official_reason": null,
+  "hill_spec_version": 2,
+  "tool": {
+    "version": "0.12.1+autolab.2",
+    "sha256": "5b6eae7ed8f92a1f0cdbcbc9e280121099ee509abb451399d86761f79641b249"
+  },
+  "timestamp": "2026-11-29T17:46:10Z",
+  "report_version": 1,
+  "signature": "hmac-sha256:5efc077bd1b1a2f9e21d3dada0f7f2abe50396ee0d256ad0ec6676125d6529e4"
+}
