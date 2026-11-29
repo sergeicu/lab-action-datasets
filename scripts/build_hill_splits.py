@@ -7,8 +7,14 @@ keeps adults with the full core panel, and writes:
   .autolab/hills/lab-to-action/data/train.csv      70%  features + labels, public
   .autolab/hills/lab-to-action/private/dev.csv     15%  features + labels, held out, scored by `hills eval`
   .autolab/hills/lab-to-action/private/final.csv   15%  features + labels, held out, scored by `hills eval --final`
+  .autolab/hills/lab-to-action/data/train_seqn.csv   row_id -> NHANES SEQN for every training row, public
+  .autolab/hills/lab-to-action/data/heldout_seqn.csv NHANES SEQN of every held-out person (dev and final
+                                                     together, sorted), public: the exclusion list
 
-Row ids are random so they do not map back to NHANES SEQN.
+Row ids are random. Training rows can be joined back to NHANES through
+train_seqn.csv so that extra public data can be attached to them. Held-out rows
+cannot: their SEQNs are published only as a flat exclusion list, so anyone using
+outside NHANES data can drop those people and stay within the hill's rules.
 """
 from __future__ import annotations
 
@@ -63,6 +69,13 @@ def main() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         part.sort_values("row_id").to_csv(path, index=False)
         print(f"{path.relative_to(ROOT)}: {len(part):,} rows, {part.shape[1]} columns")
+
+    seqn = df[["row_id", "SEQN"]].astype(int)
+    train_seqn = seqn.iloc[:n_train].sort_values("row_id")
+    heldout_seqn = seqn.iloc[n_train:][["SEQN"]].sort_values("SEQN")
+    train_seqn.to_csv(HILL / "data" / "train_seqn.csv", index=False)
+    heldout_seqn.to_csv(HILL / "data" / "heldout_seqn.csv", index=False)
+    print(f"data/train_seqn.csv: {len(train_seqn):,} rows; data/heldout_seqn.csv: {len(heldout_seqn):,} rows")
 
 
 if __name__ == "__main__":
