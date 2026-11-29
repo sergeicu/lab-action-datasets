@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>lab-to-action: climb journal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--accent:#2b6cb0;--warn:#b7791f;--ok:#2f855a}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eaeaea;--muted:#9a9a9a;--line:#333;--accent:#63b3ed;--warn:#ecc94b;--ok:#68d391}}
+body{margin:0;padding:24px 16px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);max-width:960px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px}
+.status b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.status span{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font-size:13px}
+.tag{padding:1px 6px;border-radius:4px;font-size:12px;border:1px solid var(--line)}
+.official{color:var(--ok)}.unofficial{color:var(--warn)}
+svg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+p.note{color:var(--muted)}
+</style></head><body>
+<h1>lab-to-action: climb journal</h1>
+<p class="note">Updated 2026-11-29 14:36 UTC. This page is rewritten with every scored run. Reports in <code>reports/</code> are signed; <code>hills verify reports/&lt;file&gt;</code> checks one.</p>
+
+<div class="status">
+  <div><b>Phase</b><span>Hill frozen, smoke test</span></div>
+  <div><b>Scored runs</b><span>2</span></div>
+  <div><b>Baseline</b><span>0.7752</span></div>
+  <div><b>Current best</b><span>0.7752</span></div>
+  <div><b>Loop</b><span>Not running</span></div>
+</div>
+
+<h2>What is being measured</h2>
+<p>Each row is one adult from the US health survey NHANES (2017 to March 2020) with a full core blood panel: age, sex and 47 lab values. A submission is a <code>predict.py</code> that trains on 5,746 public rows and outputs, for 1,231 held-out people, the probability of eight things their doctor did or told them in the past year: advised weight control, exercise, less salt, less fat; said to take cholesterol medication; said they have prediabetes; currently on a statin; currently on metformin. The score is <b>macro AUROC</b>, the mean over the eight labels of the area under the ROC curve, higher is better, 0.5 is chance. Mean log-loss breaks ties and rewards calibrated probabilities. A separate 1,232-row test split is reserved for the one final claim.</p>
+<p>The number stands in for how much of a clinician's response to a lab panel can be read off the panel alone, as a public stand-in for a results-to-action-plan system. NHANES records what happened, not what should have, so a perfect score means perfect imitation of usual care, under-treatment included. Runs are on this Mac (Apple M5, CPU only) with a 600 second budget per run. Hill tree hash <code>5c92e00ccc8b</code>.</p>
+
+<h2>Plan and stopping rule</h2>
+<p>Agreed 2026-11-29: eight labels, this Mac, two-hour climb. Then changed by the owner to a <b>two-minute smoke test only</b>: one or two scored ideas to prove the loop, no long run here. The long climb is meant to run on AutoLab after the hill is published.</p>
+
+<h2>Metric over runs</h2>
+<svg viewBox="0 0 900 220" role="img" aria-label="macro AUROC per scored run">
+  <line x1="60" y1="180" x2="880" y2="180" stroke="currentColor" stroke-opacity=".4"/>
+  <line x1="60" y1="20" x2="60" y2="180" stroke="currentColor" stroke-opacity=".4"/>
+  <text x="20" y="184" font-size="12" fill="currentColor">0.70</text>
+  <text x="20" y="104" font-size="12" fill="currentColor">0.80</text>
+  <text x="20" y="24" font-size="12" fill="currentColor">0.90</text>
+  <line x1="60" y1="100" x2="880" y2="100" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="4 4"/>
+  <circle cx="120" cy="119.8" r="5" fill="var(--accent)"/><text x="130" y="115" font-size="12" fill="currentColor">001 logistic 0.7752</text>
+  <circle cx="220" cy="119.8" r="5" fill="var(--accent)"/><text x="230" y="140" font-size="12" fill="currentColor">002 rerun 0.7752</text>
+</svg>
+
+<h2>Scored runs</h2>
+<table>
+<tr><th>#</th><th>idea</th><th>macro_auroc</th><th>mean_logloss</th><th>status</th><th>report</th></tr>
+<tr><td>001</td><td>Logistic regression per label, median impute, standardize (the shipped example)</td><td>0.77522</td><td>0.46307</td><td><span class="tag official">official</span></td><td><a href="reports/001-baseline-logistic.json">001-baseline-logistic.json</a> <code>…3ec6e4bd</code></td></tr>
+<tr><td>002</td><td>Same submission, rerun to measure spread</td><td>0.77522</td><td>0.46307</td><td><span class="tag official">official</span></td><td><a href="reports/002-baseline-logistic-rerun.json">002-baseline-logistic-rerun.json</a> <code>…abdea0ee</code></td></tr>
+</table>
+<p class="note">Spread between identical reruns: 0.00000. The evaluator and the baseline are deterministic, so any change larger than rounding is real.</p>
+
+<h2>Per-label baseline (validation)</h2>
+<table><tr><th>label</th><th>AUROC</th></tr>
+<tr><td>told_control_weight</td><td>0.708</td></tr><tr><td>told_increase_exercise</td><td>0.724</td></tr><tr><td>told_reduce_salt</td><td>0.717</td></tr><tr><td>told_reduce_fat_calories</td><td>0.718</td></tr><tr><td>told_take_chol_meds</td><td>0.813</td></tr><tr><td>told_prediabetes</td><td>0.710</td></tr><tr><td>rx_statin</td><td>0.893</td></tr><tr><td>rx_metformin</td><td>0.919</td></tr></table>
+
+<h2>Ideas</h2>
+<p><b>Queued:</b> gradient-boosted trees (LightGBM / HistGradientBoosting) per label; missingness indicators for the fasting-only labs (half the rows lack LDL, triglycerides, fasting glucose, insulin); derived ratios (non-HDL cholesterol, TG/HDL, eGFR from creatinine, age, sex); multi-label sharing across the four advice questions, which co-occur heavily.</p>
+<p><b>Ruled out:</b> nothing yet.</p>
+<p><b>Known gap:</b> NHANES is public, so a submission could look up held-out answers by matching lab values. Against the rules of the hill, flagged by the evaluator as <code>suspicious_files</code>, not otherwise blocked.</p>
+</body></html>

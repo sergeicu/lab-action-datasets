@@ -1,3 +1,6 @@
 data/
 __pycache__/
 *.pyc
+.autolab/hills/*/private/
+.autolab/hills/*/.venv/
+*.hill.tar
