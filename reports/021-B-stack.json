@@ -1,0 +1,54 @@
+{
+  "hill": "lab-to-action",
+  "tree_hash": "5c92e00ccc8bc6c601667d7e998e20ff4de8a6fe",
+  "commit": "1100e1f21877b804c1485d88e15da1709df18362",
+  "submission_hash": "sha256:79c0fcd07df7b9e6de7babc346090bf796138b4334b90e6c45a40279b4c323e7",
+  "submission_git": "hills/lab-to-action@5da8397+dirty",
+  "passed": false,
+  "config": [
+    {
+      "name": "mode",
+      "value": "validation",
+      "primary": true
+    },
+    {
+      "name": "time_limit_s",
+      "value": 300,
+      "primary": true
+    },
+    {
+      "name": "cpu",
+      "value": "apple-m5",
+      "primary": true
+    },
+    {
+      "name": "seed",
+      "value": 0,
+      "primary": false
+    },
+    {
+      "name": "python",
+      "value": "3.12.16",
+      "primary": false
+    }
+  ],
+  "metrics": [],
+  "details": {
+    "error": "predict.py exceeded the 300s budget and was killed"
+  },
+  "params": {
+    "time_limit_s": 300,
+    "seed": 0
+  },
+  "final": false,
+  "official": true,
+  "official_reason": null,
+  "hill_spec_version": 2,
+  "tool": {
+    "version": "0.12.1+autolab.2",
+    "sha256": "5b6eae7ed8f92a1f0cdbcbc9e280121099ee509abb451399d86761f79641b249"
+  },
+  "timestamp": "2026-11-29T15:43:39Z",
+  "report_version": 1,
+  "signature": "hmac-sha256:6a10622085dd204c27dcd9d73caf9ff3ba5466dc7a35ffcd0f5e195aba4d94c9"
+}
