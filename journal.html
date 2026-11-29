@@ -17,14 +17,14 @@ svg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 p.note{color:var(--muted)}
 </style></head><body>
 <h1>lab-to-action: climb journal</h1>
-<p class="note">Updated 2026-11-29 14:40 UTC. This page is rewritten with every scored run. Reports in <code>reports/</code> are signed; <code>hills verify reports/&lt;file&gt;</code> checks one.</p>
+<p class="note">Updated 2026-11-29 14:42 UTC. This page is rewritten with every scored run. Reports in <code>reports/</code> are signed; <code>hills verify reports/&lt;file&gt;</code> checks one.</p>
 
 <div class="status">
   <div><b>Phase</b><span>Hill frozen, smoke test</span></div>
-  <div><b>Scored runs</b><span>3</span></div>
+  <div><b>Scored runs</b><span>4</span></div>
   <div><b>Baseline</b><span>0.7752</span></div>
-  <div><b>Current best</b><span>0.7803 (003)</span></div>
-  <div><b>Loop</b><span>Smoke test running (run 1 of 2 done)</span></div>
+  <div><b>Current best</b><span>0.7879 (004)</span></div>
+  <div><b>Loop</b><span>Stopped: smoke test complete (2 of 2 ideas scored)</span></div>
 </div>
 
 <h2>What is being measured</h2>
@@ -45,6 +45,7 @@ p.note{color:var(--muted)}
   <circle cx="120" cy="119.8" r="5" fill="var(--accent)"/><text x="130" y="115" font-size="12" fill="currentColor">001 logistic 0.7752</text>
   <circle cx="220" cy="119.8" r="5" fill="var(--accent)"/><text x="230" y="140" font-size="12" fill="currentColor">002 rerun 0.7752</text>
   <circle cx="320" cy="115.8" r="5" fill="var(--accent)"/><text x="330" y="111" font-size="12" fill="currentColor">003 HGB 0.7803</text>
+  <circle cx="420" cy="109.7" r="5" fill="var(--accent)"/><text x="430" y="105" font-size="12" fill="currentColor">004 HGB+logit blend 0.7879</text>
 </svg>
 
 <h2>Scored runs</h2>
@@ -53,6 +54,7 @@ p.note{color:var(--muted)}
 <tr><td>001</td><td>Logistic regression per label, median impute, standardize (the shipped example)</td><td>0.77522</td><td>0.46307</td><td><span class="tag official">official</span></td><td><a href="reports/001-baseline-logistic.json">001-baseline-logistic.json</a> <code>…3ec6e4bd</code></td></tr>
 <tr><td>002</td><td>Same submission, rerun to measure spread</td><td>0.77522</td><td>0.46307</td><td><span class="tag official">official</span></td><td><a href="reports/002-baseline-logistic-rerun.json">002-baseline-logistic-rerun.json</a> <code>…abdea0ee</code></td></tr>
 <tr><td>003</td><td>HistGradientBoosting per label on the raw columns, NaN handled natively (lr 0.04, 300 iters, 15 leaves, min leaf 40). Kept: +0.0050 AUROC, logloss 0.463 to 0.455. Gains on weight, fat/calories, statin, metformin; small losses on salt (0.702) and prediabetes (0.685) where logistic was better.</td><td>0.78026</td><td>0.45503</td><td><span class="tag official">official</span></td><td><a href="reports/003-hgb.json">003-hgb.json</a> <code>…15691132</code></td></tr>
+<tr><td>004</td><td>Per label, mean of the HGB probability (as in 003) and the logistic baseline probability. Kept: +0.0077 over 003, +0.0127 over baseline; logloss 0.448. Every label at or above its better single model except metformin (0.945 vs 0.947); salt and prediabetes recovered to 0.719 / 0.709.</td><td>0.78792</td><td>0.44826</td><td><span class="tag official">official</span></td><td><a href="reports/004-hgb-logit-blend.json">004-hgb-logit-blend.json</a> <code>…41f38ca7</code></td></tr>
 </table>
 <p class="note"><b>Budget note:</b> runs 001 and 002 were scored at the default <code>time_limit_s=600</code>; runs from 003 on use <code>time_limit_s=300</code> as the owner asked. <code>time_limit_s</code> is a primary config entry, so the tool ranks them as two separate groups even though every run finishes in under 15 seconds and the budget never binds. Treat the comparison as informal.</p>
 <p class="note">Spread between identical reruns: 0.00000. The evaluator and the baseline are deterministic, so any change larger than rounding is real.</p>
@@ -62,9 +64,9 @@ p.note{color:var(--muted)}
 <tr><td>told_control_weight</td><td>0.708</td></tr><tr><td>told_increase_exercise</td><td>0.724</td></tr><tr><td>told_reduce_salt</td><td>0.717</td></tr><tr><td>told_reduce_fat_calories</td><td>0.718</td></tr><tr><td>told_take_chol_meds</td><td>0.813</td></tr><tr><td>told_prediabetes</td><td>0.710</td></tr><tr><td>rx_statin</td><td>0.893</td></tr><tr><td>rx_metformin</td><td>0.919</td></tr></table>
 
 <h2>Ideas</h2>
-<p><b>Running / next:</b> blend of HGB and the logistic baseline (mean of probabilities), since each wins on different labels.</p>
-<p><b>Queued:</b> LightGBM with tuned leaves/regularisation; missingness indicators for the fasting-only labs (half the rows lack LDL, triglycerides, fasting glucose, insulin); derived ratios (non-HDL cholesterol, TG/HDL, eGFR from creatinine, age, sex); multi-label sharing across the four advice questions, which co-occur heavily.</p>
-<p><b>Ruled out:</b> nothing yet.</p>
+<p><b>Running:</b> nothing; the smoke test stopped after two scored ideas as agreed. No <code>--final</code> claim has been made.</p>
+<p><b>Queued (for the long climb):</b> weighted or stacked blend instead of a fixed 0.5/0.5; LightGBM with tuned leaves/regularisation; missingness indicators for the fasting-only labs (half the rows lack LDL, triglycerides, fasting glucose, insulin); derived ratios (non-HDL cholesterol, TG/HDL, eGFR from creatinine, age, sex); multi-label sharing across the four advice questions, which co-occur heavily.</p>
+<p><b>Ruled out:</b> nothing yet. Pure boosted trees (003) are not ruled out but lose to the blend (004) on salt, exercise and prediabetes, so a tree-only direction needs more regularisation or features before it is worth retrying.</p>
 <p><b>Tooling note:</b> reports carry <code>submission_git ...+dirty</code> even for committed code when <code>hills eval</code> is run with <code>2&gt; eval.log</code> inside the repo, because the redirect creates an untracked file before the tool reads git status. Logs go to a scratch directory from run 004 on.
 <p><b>Known gap:</b> NHANES is public, so a submission could look up held-out answers by matching lab values. Against the rules of the hill, flagged by the evaluator as <code>suspicious_files</code>, not otherwise blocked.</p>
 </body></html>
