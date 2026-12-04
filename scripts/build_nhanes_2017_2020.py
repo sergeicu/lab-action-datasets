@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a one-row-per-adult NHANES 2017-March 2020 (pre-pandemic) table.
 
-Each row holds a Function-Health-style lab panel, the self-reported
+Each row holds a broad wellness-style lab panel, the self-reported
 "did a doctor tell you to..." advice flags, diagnosis/treatment answers,
 and the person's prescriptions. A summary of case counts and lab-to-action
 pairs is printed at the end.

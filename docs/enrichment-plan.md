@@ -13,7 +13,7 @@ The second is useful as a supporting tool, not as the predictor.
 
 - **Labels exist for only a few markers.** NHANES has four generic advice
   questions plus medication; NAMCS has seven labs. No source has doctor actions
-  for thyroid, hormones, nutrients or most of Function's panel. A model or a
+  for thyroid, hormones, nutrients or most of a full wellness panel. A model or a
   nearest-neighbour lookup can only transfer the labels that exist.
 - **The labels record what happened, not what should happen.** In NHANES
   2017–20, only 131 of 314 people with LDL ≥ 160 said they were told to take
@@ -40,7 +40,7 @@ plus modifiers such as age and medication. So:
   values.
 - Start with nearest-neighbour or PCA; use an autoencoder only if it beats them.
 - A masked autoencoder is useful for one job: filling in markers a cycle did not
-  measure, to build fuller Function-like panels (plausible, not real values).
+  measure, to build fuller wellness-style panels (plausible, not real values).
 
 Similarity does help with: picking a diverse case set for clinicians,
 retrieving similar labelled cases as context for the language model, spotting
@@ -50,7 +50,7 @@ unfamiliar cases, and spreading clinician labels to near neighbours.
 
 1. **Build the case set.** NHANES 2017–20 gives 8,209 adults with a full core
    panel (`scripts/build_nhanes_2017_2020.py`). Re-sample toward a younger,
-   healthier mix, since Function's members are not the general population.
+   healthier mix, since people who buy wellness lab panels are not the general population.
 2. **Generate actions three independent ways.** Guideline rules; a "usual care"
    model trained on the NHANES and NAMCS labels; and a language model with
    retrieved similar cases.
@@ -62,7 +62,7 @@ unfamiliar cases, and spreading clinician labels to near neighbours.
 5. **Keep it running.** New cases get embedded; unfamiliar ones go to
    clinicians; the whole set is re-graded when the model changes.
 
-Steps 3–5 are the continuous-evaluation loop. At Function, their own clinician
+Steps 3–5 are the continuous-evaluation loop. In a production system, its own clinician
 notes would replace the public labels, so this public version is a demo of the
 method.
 

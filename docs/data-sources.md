@@ -4,9 +4,9 @@ Nov 26, 2026
 
 ## Summary
 
-Function lists 119 markers. "# of labs" is how many lab values the source measured. "Function Health match" is how many of Function's 119 it covers; only NHANES and NAMCS were matched marker by marker, and the rest say "Not matched". NHANES lab counts include environmental chemicals (metals, pesticides and similar), which is why they are large.
+The reference panel is a 119-marker consumer wellness lab panel. "# of labs" is how many lab values the source measured. "Panel match" is how many of the 119 it covers; only NHANES and NAMCS were matched marker by marker, and the rest say "Not matched". NHANES lab counts include environmental chemicals (metals, pesticides and similar), which is why they are large.
 
-| Data source |  # of labs | Function Health match (of 119) | Actionable data |  Samples |
+| Data source |  # of labs | Panel match (of 119) | Actionable data |  Samples |
 | --- | --- | --- | --- | --- |
 | NHANES 2017–20 |  About 200 | 57 | Yes. Self-reported yes/no: did a doctor advise weight control, exercise, less salt, less fat, or cholesterol medication. Plus named prescriptions with reason codes |  15,560 people; 9,693 adults; 8,209 adults with the full core panel |
 | NHANES 2021–23 |  About 125 (more may still be released) | 69 | Almost none. Only whether the person takes cholesterol or blood-pressure medication |  11,933 people; 8,153 adults; 5,627 adults with the full core panel |
@@ -27,7 +27,7 @@ Function lists 119 markers. "# of labs" is how many lab values the source measur
 | Human Phenotype Project |  Not found. Blood tests are one part of 667 measurements per person | Not matched | No advice. Logged diet, lifestyle and medication, usable for prediction |  13,000+ people with a first visit; repeat visits for a subset |
 | Checkup2Action |  Not stated. Liver, kidney, glucose, lipid, urine and blood-count panels | Not matched | Yes, the best fit. Physician-style action cards: issue, priority, department, follow-up window. Not released |  2,000 check-up reports |
 | HealthCareMagic / iCliniq, MedRedQA |  No fixed panel. Free text; whatever the patient mentions | Not matched | Yes. Doctors' written replies with next steps |  112,165 Q&A rows in HealthCareMagic, a few thousand about lab values; about 51,000 in MedRedQA, roughly 18% about labs (agent-reported) |
-| ACCORD, SPRINT, COAG, GRADE trials |  A handful per trial (HbA1c, lipids, INR) | Not matched (HbA1c and lipids are on Function's list; INR is not) | Yes, narrow. Protocol-driven drug and dose changes tied to lab values |  ACCORD 10,251; SPRINT 9,361; COAG 1,015; GRADE about 5,000 (last three agent-reported) |
+| ACCORD, SPRINT, COAG, GRADE trials |  A handful per trial (HbA1c, lipids, INR) | Not matched (HbA1c and lipids are on the reference list; INR is not) | Yes, narrow. Protocol-driven drug and dose changes tied to lab values |  ACCORD 10,251; SPRINT 9,361; COAG 1,015; GRADE about 5,000 (last three agent-reported) |
 | JMDC, CPRD |  Not found. Routine check-up and GP test results | Not matched | Yes. Later prescriptions and referrals; paid access |  JMDC about 13 million people; CPRD about 19 million (agent-reported) |
 | NOHARM (Stanford e-consults) | Not stated; lab values inside case text | Not matched | Yes, for grading. 4,249 candidate actions, each rated for appropriateness and harm by 29 physicians. Release status unclear | 100 e-consult cases (agent-reported) |
 | Lab interpretive-comment programmes (RCPAQAP, UK NEQAS) | Varies by case; numeric panels | Not matched | Yes. Lab physicians' written advice on each panel, peer-scored, with an expert model comment. Participant-only | 20+ cases a year (UK NEQAS); monthly cases (RCPAQAP) (agent-reported) |
@@ -41,8 +41,8 @@ Function lists 119 markers. "# of labs" is how many lab values the source measur
 | JAMA Clinical Challenge / Medbullets | No fixed panel; labs inside case vignettes | Not matched | Partly. "What would you do next" answers with clinician explanations. JAMA text needs its own licence | 1,524 JAMA cases; 308 exam items (agent-reported) |
 | MedRealMM (JD Health, Chinese) | No fixed panel; uploaded lab-report images | Not matched | Yes. Real doctor replies to consultations. Research-only agreement | 5,620 consultations; lab share unknown (agent-reported) |
 | MedR-Bench | No fixed panel; labs inside case reports | Not matched | Weak. Treatment plans extracted from published case reports by GPT-4o | 496 treatment-planning cases (agent-reported) |
-| [Kaggle: Patient Treatment Classification](https://www.kaggle.com/datasets/saurabhshahane/patient-treatment-classification) | About 8 blood-count values (haematocrit, haemoglobin, red cells, white cells, platelets, MCH and similar) | Not matched (all are blood-count markers on Function's list) | Weak. One yes/no label: admit the patient or send home. Private hospital in Indonesia | Not confirmed |
-| [Kaggle: Blood Values New Dataset](https://www.kaggle.com/datasets/ilhanuysal/bloodvalues) | 12 (glucose, AST, ALT, creatinine, BUN, urea, TSH, triglycerides, cholesterol, HDL, LDL, free T4) | Not matched (nearly all are on Function's list) | No. Labs, age and sex only | 4,598 outpatients in Turkey, 2017–18 |
+| [Kaggle: Patient Treatment Classification](https://www.kaggle.com/datasets/saurabhshahane/patient-treatment-classification) | About 8 blood-count values (haematocrit, haemoglobin, red cells, white cells, platelets, MCH and similar) | Not matched (all are blood-count markers on the reference list) | Weak. One yes/no label: admit the patient or send home. Private hospital in Indonesia | Not confirmed |
+| [Kaggle: Blood Values New Dataset](https://www.kaggle.com/datasets/ilhanuysal/bloodvalues) | 12 (glucose, AST, ALT, creatinine, BUN, urea, TSH, triglycerides, cholesterol, HDL, LDL, free T4) | Not matched (nearly all are on the reference list) | No. Labs, age and sex only | 4,598 outpatients in Turkey, 2017–18 |
 | [Kaggle: Diagnostic Pathology Test Results](https://www.kaggle.com/datasets/pareshbadnore/diagnostic-pathology-test-results) | 9 (including glucose, HbA1c, cholesterol, hemoglobin, blood pressure) | Not matched | No. A health-condition label only. Describes itself as real-world; not verified | Not confirmed |
 | [Kaggle: Laboratory Test Results (anonymized)](https://www.kaggle.com/datasets/pinuto/laboratory-test-results-anonymized-dataset) | Not confirmed (includes HbA1c, hemoglobin, total IgE) | Not matched | No. Results with units and normal/abnormal flags | Not confirmed |
 | Kaggle competition: Smoker Status from Bio-Signals (Playground, 2023) | About a dozen health-check values (lipids, liver enzymes, creatinine, blood sugar, hemoglobin) | Not matched | No. Target is smoking status. Competition data was machine-generated from Korean national health-check data | Not confirmed |
@@ -51,11 +51,11 @@ Function lists 119 markers. "# of labs" is how many lab values the source measur
 | [Kaggle hackathon: MedGemma Impact Challenge (Google, 2026)](https://blog.google/innovation-and-ai/technology/health/med-gemma-impact-challenge/) | None; no shared dataset | Not applicable | No data. A build-an-app contest; its model update added extracting structured data from lab reports | 850+ teams, $100,000 in prizes |
 | Rule sources (CDS Connect, RCPath, fatty-liver pathway, EU claims) |  None | Not applicable: published guideline rules for a few markers each, no lab data | Yes, as rules: lab threshold to recommended action |  Not samples: about 325 retest rules and 27 critical limits (RCPath), a handful each elsewhere |
 
-Per-cycle NHANES counts come from matching Function's list against the column names in each cycle's lab files; "adds" lists markers that 2017–20 lacks. Many tests cover only a subsample or an age or sex group (for example PSA in men 40 and over), so a count says the marker exists in that cycle, not that every participant has it.
+Per-cycle NHANES counts come from matching the reference list against the column names in each cycle's lab files; "adds" lists markers that 2017–20 lacks. Many tests cover only a subsample or an age or sex group (for example PSA in men 40 and over), so a count says the marker exists in that cycle, not that every participant has it.
 
 Kaggle rows come from a search of Kaggle listings on 2026-11-26; most dataset pages were not opened, so details are as listed. Several popular Kaggle "healthcare" and "medicine recommendation" datasets are synthetic and were left out.
 
-## NHANES: cases and similarity to Function
+## NHANES: cases and similarity to the reference panel
 
 The best cycle is 2017–March 2020, because it has labs, advice questions and named prescriptions together. Counts were computed from the public files ([snapshot of CDC files dated 2025-10-13](https://github.com/deepayan/nhanes-snapshot)) and are unweighted.
 
@@ -102,13 +102,13 @@ The best cycle is 2017–March 2020, because it has labs, advice questions and n
 
 ###### \<q> clafify what this means - is just we can do different models right? one for 2021-23 cycle (since they all have same protocol), one for 2011-2016 protocol, etc. right?
 
-\<a> Close. It means 2021–23 cannot supply the action side: nobody was asked the "doctor told you" questions, and there are no drug names. So use 2011–March 2020 as one pooled set for lab-to-advice work, and 2021–23 for lab-only work, such as realistic Function-like panels. Separate models per cycle are optional: lab methods are mostly comparable, and what differs is which columns exist.
+\<a> Close. It means 2021–23 cannot supply the action side: nobody was asked the "doctor told you" questions, and there are no drug names. So use 2011–March 2020 as one pooled set for lab-to-advice work, and 2021–23 for lab-only work, such as realistic wellness-style panels. Separate models per cycle are optional: lab methods are mostly comparable, and what differs is which columns exist.
 
-### Similarity to Function's 119 listed markers
+### Similarity to the 119-marker reference panel
 
-Hand mapping against [Function's included-test list](https://www.functionhealth.com/whats-included). Ratios, eGFR and biological age count as covered because they can be derived.
+Hand mapping against the reference panel's test list. Ratios, eGFR and biological age count as covered because they can be derived.
 
-| Function category | 2017–20 | 2021–23 |
+| Panel category | 2017–20 | 2021–23 |
 | --- | --- | --- |
 | Heart (15) | 7 | 7 |
 | Thyroid (5) | 0 | 0 |
@@ -190,7 +190,7 @@ A predictive model of how lifestyle and nutrition move blood tests can be derive
 
 ## Doctor-written text corpora
 
-Two corpora of doctors replying to pasted lab values are downloadable today; the set closest to Function's output is not yet released. Figures are from a research agent unless marked checked.
+Two corpora of doctors replying to pasted lab values are downloadable today; the set closest to a wellness-panel action plan is not yet released. Figures are from a research agent unless marked checked.
 
 | Source | What it holds | Status and licence |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ No public dataset pairs wellness-panel results with physician-written plans, so 
 
 | Layer | Source | What it gives |
 | --- | --- | --- |
-| Wide panel | NHANES 2017–20 | 8,209 adults, 57 Function markers, self-reported advice, prescriptions |
+| Wide panel | NHANES 2017–20 | 8,209 adults, 57 reference-panel markers, self-reported advice, prescriptions |
 | Clinician actions | NAMCS 2016 | 7 labs with same-visit counselling, drugs and referrals |
 | Doctor language | HealthCareMagic | Thousands of replies to pasted lab values; licence unclear |
 | Grading rules | CDS Connect, fatty-liver pathway, EU claims | Threshold-to-action rules with provenance |
@@ -280,7 +280,7 @@ No public dataset pairs wellness-panel results with physician-written plans, so 
 
 ### The gap
 
-None of the three research passes found a public dataset of wellness-panel results paired with physician-written plans. Function's own clinician notes are that data, so public sources can only bootstrap a judge, not replace it.
+None of the three research passes found a public dataset of wellness-panel results paired with physician-written plans. A lab-testing provider's own clinician notes are that data, so public sources can only bootstrap a judge, not replace it.
 
 ## Terms
 
@@ -295,7 +295,6 @@ Links sit beside each table above. "Checked" in the text means the page was open
 - [NHANES snapshot of CDC public files, dated 2025-10-13](https://github.com/deepayan/nhanes-snapshot) (all counts)
 - [NHANES 2017–March 2020 laboratory files](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory&Cycle=2017-2020)
 - [NHANES 2021–2023 laboratory files](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory&Cycle=2021-2023)
-- [Function Health: What's included](https://www.functionhealth.com/whats-included)
 - [Arivale, Nature Communications 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8196202/)
 - [Arivale, Scientific Reports 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6497671)
 - [InsideTracker, PLOS Digital Health 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13012459/)
