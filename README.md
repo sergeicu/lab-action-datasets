@@ -8,7 +8,7 @@ building and evaluating a "results → action plan" system for consumer lab test
 
 | Path | What it is |
 | --- | --- |
-| [`docs/data-sources.md`](docs/data-sources.md) | Survey of every candidate source: NHANES by cycle, NAMCS, Arivale, InsideTracker, doctor-written text corpora, trials, EHR datasets, rule sources and Kaggle. Summary table at the top: # of labs, overlap with the 119-marker reference panel, actionable data, sample size. |
+| [`docs/data-sources.md`](docs/data-sources.md) | Survey of every candidate source: NHANES by cycle, NAMCS, Arivale, InsideTracker, doctor-written text corpora, trials, EHR datasets, rule sources and Kaggle. Summary table at the top: # of labs, overlap with the reference panel, actionable data, sample size. |
 | [`docs/enrichment-plan.md`](docs/enrichment-plan.md) | Plan for using lab data that has no clinician actions: synthetic referrals vs. clinician labels, patient similarity, and a continuous-evaluation loop. |
 | [`scripts/build_nhanes_2017_2020.py`](scripts/build_nhanes_2017_2020.py) | Builds one row per adult from NHANES 2017–March 2020: ~45 lab values, the "did a doctor tell you to…" advice flags, diagnosis and treatment answers, and named prescriptions. |
 

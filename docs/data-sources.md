@@ -4,9 +4,9 @@ Nov 26, 2026
 
 ## Summary
 
-The reference panel is a 119-marker consumer wellness lab panel. "# of labs" is how many lab values the source measured. "Panel match" is how many of the 119 it covers; only NHANES and NAMCS were matched marker by marker, and the rest say "Not matched". NHANES lab counts include environmental chemicals (metals, pesticides and similar), which is why they are large.
+The reference panel is a consumer wellness lab panel. "# of labs" is how many lab values the source measured. "Panel match" is how many of the reference panel's markers it covers; only NHANES and NAMCS were matched marker by marker, and the rest say "Not matched". NHANES lab counts include environmental chemicals (metals, pesticides and similar), which is why they are large.
 
-| Data source |  # of labs | Panel match (of 119) | Actionable data |  Samples |
+| Data source |  # of labs | Panel match | Actionable data |  Samples |
 | --- | --- | --- | --- | --- |
 | NHANES 2017–20 |  About 200 | 57 | Yes. Self-reported yes/no: did a doctor advise weight control, exercise, less salt, less fat, or cholesterol medication. Plus named prescriptions with reason codes |  15,560 people; 9,693 adults; 8,209 adults with the full core panel |
 | NHANES 2021–23 |  About 125 (more may still be released) | 69 | Almost none. Only whether the person takes cholesterol or blood-pressure medication |  11,933 people; 8,153 adults; 5,627 adults with the full core panel |
@@ -104,7 +104,7 @@ The best cycle is 2017–March 2020, because it has labs, advice questions and n
 
 \<a> Close. It means 2021–23 cannot supply the action side: nobody was asked the "doctor told you" questions, and there are no drug names. So use 2011–March 2020 as one pooled set for lab-to-advice work, and 2021–23 for lab-only work, such as realistic wellness-style panels. Separate models per cycle are optional: lab methods are mostly comparable, and what differs is which columns exist.
 
-### Similarity to the 119-marker reference panel
+### Similarity to the reference panel
 
 Hand mapping against the reference panel's test list. Ratios, eGFR and biological age count as covered because they can be derived.
 
@@ -121,9 +121,9 @@ Hand mapping against the reference panel's test list. Ratios, eGFR and biologica
 | Autoimmunity (4) | 0 | 0 |
 | Urinalysis (19) | 0 | 0 |
 | Other (6) | 3 | 3 |
-| **Total (119)** | **57** | **69** |
+| **Total** | **57** | **69** |
 
-- Across all cycles, 86 of 119 are covered, but no single person has them all.
+- Across all cycles, 86 of the reference panel's markers are covered, but no single person has them all.
 - Never covered (33): urinalysis, the six LDL/HDL particle tests, Lp(a), rheumatoid factor, prolactin, leptin, cortisol, blood type, amylase and lipase.
 - Nine of the 2021–23 nutrient markers rest on the omega fatty-acid file, which [CDC lists](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory&Cycle=2021-2023) but the snapshot lacked.
 
